@@ -103,3 +103,12 @@
 /* 交互与 UI 分类标题保持单行，按可用宽度调整字号。 */
 .profile-word.is-ui-category{white-space:nowrap;word-break:keep-all;overflow-wrap:normal;font-size:clamp(24px,5.1vw,72px);letter-spacing:-.045em}
 @media(max-width:750px){.profile-word.is-ui-category{font-size:clamp(23px,7.4vw,52px)}}
+
+/* Multiple media certificates reuse the evidence viewer in the hover panel. */
+.profile-preview.is-media-proof .evidence-list { margin-top: 8px; }
+.profile-preview.is-media-proof .evidence-list > small,
+.profile-preview.is-media-proof .evidence-list figcaption { display: none; }
+.profile-preview.is-media-proof .evidence-list figure { display: block; margin: 0 0 6px; }
+.profile-preview.is-media-proof .evidence-list button { display: block; width: 100%; }
+.profile-preview.is-media-proof .evidence-list button img { width: 100%; height: auto; max-height: 94px; object-fit: contain; }
+.profile-preview.is-media-proof > .profile-photo-open img { max-height: 105px; }

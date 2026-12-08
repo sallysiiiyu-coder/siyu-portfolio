@@ -8,8 +8,7 @@
       "details": [
         "三峡大学音乐学专业本科在读，预计 2028 年 6 月毕业。",
         "辅修 AI 短视频与创意策划微专业，已选课程包括创意写作与故事策划、AI 短视频创作、智能剪辑与后期制作、大模型与智能新媒体前沿。",
-        "创作实践涵盖公益广告、个人交互网站与心理微电影，主要涉及主题策划、文案构思、视觉设计及影像叙事。",
-        "求职意向：AI 创意策划、数字媒体创意、互动内容设计相关寒假实习。"
+        "创作实践涵盖公益广告、个人交互网站与心理微电影，主要涉及主题策划、文案构思、视觉设计及影像叙事。"
       ],
       "image": "siyu/profile-portrait-original.jpg",
       "imageKind": "portrait",
@@ -70,19 +69,6 @@
       "image": "siyu/asset-prelude.jpg",
       "imageKind": "photo",
       "imageAlt": "让形式参与表达",
-      "imageCaption": "Sally / PERSONAL ARCHIVE",
-      "project": null,
-      "showPoints": true
-    },
-    {
-      "label": "AVAILABILITY",
-      "title": "寒假实习安排",
-      "date": "到岗安排",
-      "summary": "2026—2027 学年寒假，最早可于 2027 年 1 月 17 日到岗。",
-      "details": [],
-      "image": "siyu/asset-prelude.jpg",
-      "imageKind": "photo",
-      "imageAlt": "寒假实习安排",
       "imageCaption": "Sally / PERSONAL ARCHIVE",
       "project": null,
       "showPoints": true
@@ -295,7 +281,9 @@
       "project": null,
       "showPoints": true,
       "evidence": [
-        "siyu-new-media-recognition"
+        "siyu-new-media-recognition",
+        "siyu-monthly-star-202511",
+        "siyu-monthly-star-202605"
       ],
       "evidencePlacement": "hover"
     },
@@ -377,7 +365,8 @@
       "details": [
         "平均学分绩点（GPA）：3.47/4.0；累计获得 97.5 学分。",
         "2024—2025、2025—2026 学年连续获校一等奖学金及“三好学生”称号。",
-        "代表性课程成绩：中国音乐史与名作赏析、西方音乐史与名作赏析均为 100 分；多声部音乐分析与写作（三）为 99 分。",
+        "音乐史与作曲理论：中国音乐史与名作赏析（一）、（二）及西方音乐史与名作赏析（一）均为 100 分，多声部音乐分析与写作（三）为 99 分。",
+        "听觉训练与演奏：乐理与视唱练耳（一）、（四）均为 92 分，为该系列课程最高；民乐合奏（一）95 分，中西乐器演奏基础（四）93 分。",
         "预计 2028 年 6 月毕业。"
       ],
       "image": "siyu/asset-prelude.jpg",
@@ -464,8 +453,8 @@
         "Lovart：用于视觉方案构思、版式设计与创作素材组织。",
         "Codex：用于网页页面与交互功能的代码实现；本人负责需求说明、视觉与交互设计、预览检查及迭代调整。",
         "WorkBuddy：用于公益海报的纹理渲染、图形排布与代码辅助；本人负责主题、文案、构图及输出审核。",
-        "即梦：用于图像与视频创作。",
-        "Seedance（豆包视频生成模型）：用于创意视频生成。"
+        "可灵：用于图生视频的分镜试做。从分镜图出发，把人物动作、镜头运动和时长写成逐镜提示，并检查画面中的动作和镜头是否符合原定叙事。",
+        "Seedance：用于短镜头试做。先用参考图明确角色与场景，再按镜头描述动作、景别和节奏。试镜时重点看角色能否保持一致、动作是否自然，再根据画面调整参考图或提示词。"
       ],
       "image": "siyu/asset-prelude.jpg",
       "imageKind": "photo",
