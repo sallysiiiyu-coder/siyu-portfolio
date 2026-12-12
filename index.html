@@ -18,47 +18,29 @@
     <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg" />
     <script>
       (function () {
-        var lite = "./portfolio-lite.html?v=principal-process-20261212";
-        var force3d = /(?:^|[?&])view=3d(?:&|$)/.test(location.search);
-        if (!force3d && /MicroMessenger/i.test(navigator.userAgent)) {
-          location.replace(lite);
-          return;
-        }
-
-        function showLite() {
-          location.replace(lite);
+        function offerFallback() {
+          var fallback = document.getElementById("portfolio-quick-view");
+          if (fallback) fallback.hidden = false;
         }
 
         window.addEventListener("error", function (event) {
-          if (event.target && event.target.id === "portfolio-interactive") showLite();
+          if (event.target && event.target.id === "portfolio-interactive") offerFallback();
         }, true);
 
         document.addEventListener("readystatechange", function () {
           if (document.readyState !== "interactive") return;
-          var quick = document.getElementById("portfolio-quick-view");
           var viewport = document.getElementById("viewport");
-          function ready() {
-            var stage = document.getElementById("stage");
-            return stage && stage.dataset.mode && !stage.inert && !document.getElementById("loading");
-          }
           var observer = new MutationObserver(function () {
-            if (viewport.querySelector("#loading .error-state")) {
+            var stage = document.getElementById("stage");
+            var loading = document.getElementById("loading");
+            if (loading && loading.querySelector(".error-state")) {
+              offerFallback();
               observer.disconnect();
-              showLite();
-            } else if (ready()) {
-              quick.hidden = true;
+            } else if (stage && stage.dataset.mode && !stage.inert && !loading) {
               observer.disconnect();
             }
           });
           observer.observe(viewport, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-mode", "inert"] });
-          window.setTimeout(function () {
-            if (!ready()) quick.hidden = false;
-          }, 4000);
-          if (!force3d && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-            window.setTimeout(function () {
-              if (!ready()) showLite();
-            }, 12000);
-          }
         });
       })();
     </script>
@@ -75,8 +57,8 @@
   </head>
   <body>
     <main id="viewport"><div id="stage"></div></main>
-    <a class="portfolio-quick-view" id="portfolio-quick-view" href="./portfolio-lite.html?v=principal-process-20261212" hidden>直接查看作品</a>
-    <noscript><a class="portfolio-quick-view" href="./portfolio-lite.html?v=principal-process-20261212">直接查看作品</a></noscript>
+    <a class="portfolio-quick-view" id="portfolio-quick-view" href="./portfolio-lite.html?v=principal-process-20261212" hidden>打开静态作品页</a>
+    <noscript><a class="portfolio-quick-view" href="./portfolio-lite.html?v=principal-process-20261212">打开静态作品页</a></noscript>
 
   </body>
 </html>
