@@ -16,11 +16,67 @@
     />
     <title>陶思羽 · Siyu’s Portfolio | 个人作品档案</title>
     <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg" />
-    <script type="module" crossorigin src="./assets/index-BmkDetok.js?v=cv-profile-20261208-awards"></script>
+    <script>
+      (function () {
+        var lite = "./portfolio-lite.html";
+        var force3d = /(?:^|[?&])view=3d(?:&|$)/.test(location.search);
+        if (!force3d && /MicroMessenger/i.test(navigator.userAgent)) {
+          location.replace(lite);
+          return;
+        }
+
+        function showLite() {
+          location.replace(lite);
+        }
+
+        window.addEventListener("error", function (event) {
+          if (event.target && event.target.id === "portfolio-interactive") showLite();
+        }, true);
+
+        document.addEventListener("readystatechange", function () {
+          if (document.readyState !== "interactive") return;
+          var quick = document.getElementById("portfolio-quick-view");
+          var viewport = document.getElementById("viewport");
+          function ready() {
+            var stage = document.getElementById("stage");
+            return stage && stage.dataset.mode && !stage.inert && !document.getElementById("loading");
+          }
+          var observer = new MutationObserver(function () {
+            if (viewport.querySelector("#loading .error-state")) {
+              observer.disconnect();
+              showLite();
+            } else if (ready()) {
+              quick.hidden = true;
+              observer.disconnect();
+            }
+          });
+          observer.observe(viewport, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-mode", "inert"] });
+          window.setTimeout(function () {
+            if (!ready()) quick.hidden = false;
+          }, 4000);
+          if (!force3d && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+            window.setTimeout(function () {
+              if (!ready()) showLite();
+            }, 12000);
+          }
+        });
+      })();
+    </script>
+    <style>
+      .portfolio-quick-view {
+        position: fixed; z-index: 2147483000; right: 16px; bottom: max(16px, env(safe-area-inset-bottom));
+        background: #fff; color: #233b35; border: 1px solid #617068; border-radius: 7px;
+        padding: 11px 15px; font: 14px/1.35 system-ui, sans-serif; text-decoration: none;
+      }
+      .portfolio-quick-view[hidden] { display: none; }
+    </style>
+    <script id="portfolio-interactive" type="module" crossorigin src="./assets/index-BmkDetok.js?v=cv-profile-20261208-awards"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CdgPFgyM.css?v=cv-profile-20261208">
   </head>
   <body>
     <main id="viewport"><div id="stage"></div></main>
+    <a class="portfolio-quick-view" id="portfolio-quick-view" href="./portfolio-lite.html" hidden>直接查看作品</a>
+    <noscript><a class="portfolio-quick-view" href="./portfolio-lite.html">直接查看作品</a></noscript>
 
   </body>
 </html>
