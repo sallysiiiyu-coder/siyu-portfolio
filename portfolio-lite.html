@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#141a1d">
-  <meta name="description" content="陶思羽的个人作品档案，包括公益广告海报、数字档案馆和原创心理微电影。">
+  <meta name="description" content="陶思羽的个人作品档案，包括公益广告海报、数字档案馆和原创AI 短剧。">
   <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
   <title>陶思羽 · Siyu’s Portfolio | 个人作品档案</title>
   <style>
@@ -28,18 +28,18 @@
     .scene img { display:block; width:100%; height:100%; object-fit:cover; object-position:center center; }
     .scene::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#141a1d 0%,transparent 18%,transparent 68%,#141a1d 100%); pointer-events:none; }
     .state, .current-file { display:none; }
-    #file-1:checked ~ .status .first, #file-2:checked ~ .status .second, #file-3:checked ~ .status .third { display:inline; }
-    #file-1:checked ~ .first, #file-2:checked ~ .second, #file-3:checked ~ .third { display:block; }
+    #file-1:checked ~ .status .first, #file-2:checked ~ .status .second, #file-3:checked ~ .status .third, #file-4:checked ~ .status .fourth { display:inline; }
+    #file-1:checked ~ .first, #file-2:checked ~ .second, #file-3:checked ~ .third, #file-4:checked ~ .fourth { display:block; }
     .file-meta { font-size:.69rem; }
     .file-title { margin:10px 0 7px; font-size:clamp(1.34rem,4vw,1.8rem); font-weight:850; line-height:1.2; }
     .file-name { border-top:1px solid #505957; padding-top:9px; }
     .access { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:49px; margin-top:13px; border:1px solid #7a8580; border-radius:14px; padding:9px 14px; text-decoration:none; background:#394449; font-size:.88rem; }
     .access b { font-size:1.22rem; line-height:1; }
-    .archive-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:19px; }
+    .archive-nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-top:19px; }
     .archive-nav label { min-height:52px; cursor:pointer; border:1px solid #505957; padding:7px 7px 6px; border-radius:8px; font-size:clamp(.72rem,3vw,.85rem); text-align:center; }
     .archive-nav small { display:block; color:#bdc7c0; font:700 10px/1.25 ui-monospace,monospace; }
-    #file-1:checked ~ .archive-nav [for=file-1], #file-2:checked ~ .archive-nav [for=file-2], #file-3:checked ~ .archive-nav [for=file-3] { color:#eef2e4; border-color:#bdc7ad; background:#39433a; }
-    #file-1:focus-visible ~ .archive-nav [for=file-1], #file-2:focus-visible ~ .archive-nav [for=file-2], #file-3:focus-visible ~ .archive-nav [for=file-3] { outline:2px solid #d3dcba; outline-offset:3px; }
+    #file-1:checked ~ .archive-nav [for=file-1], #file-2:checked ~ .archive-nav [for=file-2], #file-3:checked ~ .archive-nav [for=file-3], #file-4:checked ~ .archive-nav [for=file-4] { color:#eef2e4; border-color:#bdc7ad; background:#39433a; }
+    #file-1:focus-visible ~ .archive-nav [for=file-1], #file-2:focus-visible ~ .archive-nav [for=file-2], #file-3:focus-visible ~ .archive-nav [for=file-3], #file-4:focus-visible ~ .archive-nav [for=file-4] { outline:2px solid #d3dcba; outline-offset:3px; }
     .archive-end { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px; color:#c1cbc2; font-size:.73rem; letter-spacing:.03em; }
     .reading { color-scheme:light; background:#f6f5f0; color:#202522; border-top:1px solid #596362; }
     .reading-inner { width:min(100% - 32px, 850px); margin:auto; padding:28px 0 35px; }
@@ -51,6 +51,11 @@
     .actions { display:flex; gap:5px 16px; flex-wrap:wrap; }
     .actions a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; color:#264e44; }
     .profile p { margin:5px 0; }
+    .film-frames { display:grid; gap:10px; margin-top:14px; }
+    .film-frames figure { margin:0; }
+    .film-frames img { margin:0; }
+    .film-frames figcaption { margin-top:3px; font-size:.8rem; color:#45554c; }
+    @media (min-width: 630px) { .film-frames { grid-template-columns:repeat(3,minmax(0,1fr)); } }
   </style>
 </head>
 <body>
@@ -63,15 +68,18 @@
       <input class="choice" id="file-1" type="radio" name="file" aria-label="X-001 广告创意" checked>
       <input class="choice" id="file-2" type="radio" name="file" aria-label="X-002 交互设计">
       <input class="choice" id="file-3" type="radio" name="file" aria-label="X-003 创意媒体">
-      <p class="status"><small>NOW VIEWING</small><span class="state first">X-001 / 广告创意</span><span class="state second">X-002 / 交互设计</span><span class="state third">X-003 / 创意媒体</span></p>
+      <input class="choice" id="file-4" type="radio" name="file" aria-label="X-004 创意媒体">
+      <p class="status"><small>NOW VIEWING</small><span class="state first">X-001 / 广告创意</span><span class="state second">X-002 / 交互设计</span><span class="state third">X-003 / 创意媒体</span><span class="state fourth">X-004 / 创意媒体</span></p>
       <div class="scene" aria-hidden="true"><img src="./siyu/mobile-archive-scene.webp" alt="" fetchpriority="high" width="758" height="335"></div>
       <div class="current-file first"><p class="file-meta">INTERNAL DATABASE / 广告创意</p><h2 class="file-title">FILE NUMBER: X-001</h2><p class="file-name">一江润荆楚，网络守清流</p><a class="access" href="#poster">ACCESS FILE · 打开档案 <b aria-hidden="true">→</b></a></div>
       <div class="current-file second"><p class="file-meta">INTERNAL DATABASE / 交互设计</p><h2 class="file-title">FILE NUMBER: X-002</h2><p class="file-name">Siyu’s Archive · 个人档案馆</p><a class="access" href="#archive">ACCESS FILE · 打开档案 <b aria-hidden="true">→</b></a></div>
-      <div class="current-file third"><p class="file-meta">INTERNAL DATABASE / 创意媒体</p><h2 class="file-title">FILE NUMBER: X-003</h2><p class="file-name">灰度之外的琴声</p><a class="access" href="#film">ACCESS FILE · 打开档案 <b aria-hidden="true">→</b></a></div>
+      <div class="current-file third"><p class="file-meta">INTERNAL DATABASE / 创意媒体</p><h2 class="file-title">FILE NUMBER: X-003</h2><p class="file-name">校长又闯祸了</p><a class="access" href="#principal">ACCESS FILE · 打开档案 <b aria-hidden="true">→</b></a></div>
+      <div class="current-file fourth"><p class="file-meta">INTERNAL DATABASE / 创意媒体</p><h2 class="file-title">FILE NUMBER: X-004</h2><p class="file-name">灰度之外的琴声</p><a class="access" href="#film">ACCESS FILE · 打开档案 <b aria-hidden="true">→</b></a></div>
       <div class="archive-nav" role="group" aria-label="切换档案">
         <label for="file-1"><small>01 / X-001</small>广告创意</label>
         <label for="file-2"><small>02 / X-002</small>交互设计</label>
-        <label for="file-3"><small>03 / X-003</small>创意媒体</label>
+        <label for="file-3"><small>03 / X-003</small>AI 短剧</label>
+        <label for="file-4"><small>04 / X-004</small>微电影</label>
       </div>
       <footer class="archive-end"><span>DESIGNED BY SALLY</span><a href="./?view=3d">体验实时三维档案 ↗</a></footer>
     </section>
@@ -92,8 +100,14 @@
           <img loading="lazy" src="./siyu/archive-menu.png" alt="Siyu’s Archive 的拼贴目录与纸页设计">
           <div class="actions"><a href="./siyu/archive-menu.png">打开界面图</a><a href="https://sallysiiiyu-coder.github.io/siyus-archive/">体验交互网站</a></div>
         </article>
+        <article class="project" id="principal">
+          <small>X-003 / 原创 AI 短剧 · 创意策划、分镜与成片制作</small>
+          <h3>《校长又闯祸了》</h3>
+          <p>用会说话的接站牌埋下薯片梗，以定格咒、解咒乌龙和口味反转回收伏笔。从七位角色设定与十二组分镜，到约 48 秒、18 镜的成片，呈现短剧的节奏设计。</p>
+          <div class="film-frames"><figure><a href="./siyu/principal-arrival.jpg"><img loading="lazy" src="./siyu/principal-arrival.jpg" width="1200" height="510" alt="校长又闯祸了 · 月台接站"></a><figcaption>月台接站</figcaption></figure><figure><a href="./siyu/principal-freeze.jpg"><img loading="lazy" src="./siyu/principal-freeze.jpg" width="1200" height="510" alt="校长又闯祸了 · 定格咒"></a><figcaption>定格咒</figcaption></figure><figure><a href="./siyu/principal-reveal.jpg"><img loading="lazy" src="./siyu/principal-reveal.jpg" width="1200" height="510" alt="校长又闯祸了 · 口味反转"></a><figcaption>口味反转</figcaption></figure></div>
+        </article>
         <article class="project" id="film">
-          <small>X-003 / 心理微电影 · 导演、编剧</small>
+          <small>X-004 / 心理微电影 · 导演、编剧</small>
           <h3>《灰度之外的琴声》</h3>
           <p>用摄影和钢琴两条人物线讲述同伴支持与自我接纳。团队完成约 5 分钟的原创短片，获艺术学院三等奖。</p>
           <img loading="lazy" src="./siyu/asset-film-cover.jpg" alt="灰度之外的琴声电影封面">
