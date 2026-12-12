@@ -3,77 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f5f0">
-  <meta name="description" content="陶思羽的个人作品集，包括公益广告海报、数字档案馆和原创心理微电影。">
+  <meta name="theme-color" content="#141a1d">
+  <meta name="description" content="陶思羽的个人作品档案，包括公益广告海报、数字档案馆和原创心理微电影。">
   <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
-  <title>陶思羽 · Siyu’s Portfolio | 作品速览</title>
+  <title>陶思羽 · Siyu’s Portfolio | 个人作品档案</title>
   <style>
-    :root { color-scheme: light; font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f6f5f0; color: #222720; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    .container { width: min(100% - 32px, 850px); margin-inline: auto; }
-    header { padding: 32px 0 22px; border-bottom: 1px solid #d7d8cf; }
-    h1, h2, p { margin: 0; }
-    h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.14; letter-spacing: -.04em; }
-    header p { margin-top: 9px; color: #4b584d; }
-    .jump { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; }
-    a { color: #264e44; text-underline-offset: 3px; }
-    a:focus-visible { outline: 2px solid #264e44; outline-offset: 4px; }
-    main { padding-block: 20px 32px; display: grid; gap: 16px; }
-    article { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border: 1px solid #d7d8cf; border-radius: 12px; background: #fff; }
-    .image { background: #eeeee8; display: grid; place-items: center; min-height: 150px; }
-    .image img { display: block; width: 100%; height: auto; max-height: 310px; object-fit: contain; }
-    .content { padding: 19px 17px 21px; }
-    .type { color: #4b584d; font-size: .83rem; }
-    h2 { font-size: 1.28rem; line-height: 1.35; margin-top: 4px; }
-    .summary { margin-block: 9px 12px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px 14px; }
-    .actions a { display: inline-flex; align-items: center; min-height: 42px; font-weight: 650; }
-    footer { padding: 0 0 28px; color: #4b584d; }
-    @media (min-width: 630px) { .content { padding: 23px; } article { grid-template-columns: 255px minmax(0,1fr); } }
+    :root { color-scheme: dark; background:#141a1d; color:#edf0eb; font:16px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; }
+    a { color:inherit; text-underline-offset:4px; }
+    a:focus-visible { outline:2px solid #d3dcba; outline-offset:4px; }
+    h1,h2,h3,p { margin:0; }
+    .archive { max-width:900px; min-height: min(100vh, 960px); margin:auto; padding:16px clamp(16px,4vw,32px) 23px; }
+    .archive-header { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+    .brand { font-size:clamp(25px,5.5vw,36px); line-height:1; font-weight:850; letter-spacing:-.04em; }
+    .brand small { display:block; margin-top:5px; font-size:9px; letter-spacing:.05em; }
+    .shell-links { display:flex; gap:5px; padding:4px; border:1px solid #596362; border-radius:24px; background:#272f31; }
+    .shell-links a { text-decoration:none; padding:6px 10px; font-size:.8rem; white-space:nowrap; }
+    .choice { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    .status { margin-top:17px; padding:9px 13px; border:1px solid #505957; border-radius:20px; background:#20292b; font-size:.75rem; }
+    .status small, .file-meta { color:#bdc7c0; letter-spacing:.08em; }
+    .status small { margin-right:8px; }
+    .scene { margin-inline:calc(-1 * clamp(16px,4vw,32px)); height:clamp(245px,43vh,390px); background:#1d262a; overflow:hidden; position:relative; }
+    .scene img { display:block; width:100%; height:100%; object-fit:cover; object-position:center center; }
+    .scene::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#141a1d 0%,transparent 18%,transparent 68%,#141a1d 100%); pointer-events:none; }
+    .state, .current-file { display:none; }
+    #file-1:checked ~ .status .first, #file-2:checked ~ .status .second, #file-3:checked ~ .status .third { display:inline; }
+    #file-1:checked ~ .first, #file-2:checked ~ .second, #file-3:checked ~ .third { display:block; }
+    .file-meta { font-size:.69rem; }
+    .file-title { margin:10px 0 7px; font-size:clamp(1.34rem,4vw,1.8rem); font-weight:850; line-height:1.2; }
+    .file-name { border-top:1px solid #505957; padding-top:9px; }
+    .access { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:49px; margin-top:13px; border:1px solid #7a8580; border-radius:14px; padding:9px 14px; text-decoration:none; background:#394449; font-size:.88rem; }
+    .access b { font-size:1.22rem; line-height:1; }
+    .archive-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:19px; }
+    .archive-nav label { min-height:52px; cursor:pointer; border:1px solid #505957; padding:7px 7px 6px; border-radius:8px; font-size:clamp(.72rem,3vw,.85rem); text-align:center; }
+    .archive-nav small { display:block; color:#bdc7c0; font:700 10px/1.25 ui-monospace,monospace; }
+    #file-1:checked ~ .archive-nav [for=file-1], #file-2:checked ~ .archive-nav [for=file-2], #file-3:checked ~ .archive-nav [for=file-3] { color:#eef2e4; border-color:#bdc7ad; background:#39433a; }
+    #file-1:focus-visible ~ .archive-nav [for=file-1], #file-2:focus-visible ~ .archive-nav [for=file-2], #file-3:focus-visible ~ .archive-nav [for=file-3] { outline:2px solid #d3dcba; outline-offset:3px; }
+    .archive-end { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px; color:#c1cbc2; font-size:.73rem; letter-spacing:.03em; }
+    .reading { color-scheme:light; background:#f6f5f0; color:#202522; border-top:1px solid #596362; }
+    .reading-inner { width:min(100% - 32px, 850px); margin:auto; padding:28px 0 35px; }
+    .reading h2 { font-size:1.5rem; margin-bottom:12px; }
+    .project, .profile { padding:20px 0; border-top:1px solid #c7cbc3; scroll-margin-top:12px; }
+    .project h3 { margin:5px 0 8px; font-size:1.26rem; line-height:1.25; }
+    .project small { color:#45554c; font-size:.76rem; }
+    .project img { display:block; width:100%; max-height:320px; object-fit:contain; background:#eae9e3; margin:14px 0 8px; }
+    .actions { display:flex; gap:5px 16px; flex-wrap:wrap; }
+    .actions a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; color:#264e44; }
+    .profile p { margin:5px 0; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1>陶思羽</h1>
-      <p>Siyu’s Portfolio · 个人作品集</p>
-      <nav class="jump" aria-label="作品目录">
-        <a href="#poster">广告海报</a>
-        <a href="#archive">交互网站</a>
-        <a href="#film">心理微电影</a>
-      </nav>
+  <main>
+    <section class="archive" aria-label="Siyu’s Portfolio 档案浏览">
+      <header class="archive-header">
+        <h1 class="brand">Sally<small>CREATIVE &amp; INTERACTIVE</small></h1>
+        <nav class="shell-links" aria-label="作品集导航"><a href="#cv">CV 履历</a><a href="#library">档案库</a></nav>
+      </header>
+      <input class="choice" id="file-1" type="radio" name="file" aria-label="X-001 广告创意" checked>
+      <input class="choice" id="file-2" type="radio" name="file" aria-label="X-002 交互设计">
+      <input class="choice" id="file-3" type="radio" name="file" aria-label="X-003 创意媒体">
+      <p class="status"><small>NOW VIEWING</small><span class="state first">X-001 / 广告创意</span><span class="state second">X-002 / 交互设计</span><span class="state third">X-003 / 创意媒体</span></p>
+      <div class="scene" aria-hidden="true"><img src="./siyu/mobile-archive-scene.webp" alt="" fetchpriority="high" width="758" height="335"></div>
+      <div class="current-file first"><p class="file-meta">INTERNAL DATABASE / 广告创意</p><h2 class="file-title">FILE NUMBER: X-001</h2><p class="file-name">一江润荆楚，网络守清流</p><a class="access" href="#poster">ACCESS FILE · 打开档案 <b aria-hidden="true">→</b></a></div>
+      <div class="current-file second"><p class="file-meta">INTERNAL DATABASE / 交互设计</p><h2 class="file-title">FILE NUMBER: X-002</h2><p class="file-name">Siyu’s Archive · 个人档案馆</p><a class="access" href="#archive">ACCESS FILE · 打开档案 <b aria-hidden="true">→</b></a></div>
+      <div class="current-file third"><p class="file-meta">INTERNAL DATABASE / 创意媒体</p><h2 class="file-title">FILE NUMBER: X-003</h2><p class="file-name">灰度之外的琴声</p><a class="access" href="#film">ACCESS FILE · 打开档案 <b aria-hidden="true">→</b></a></div>
+      <div class="archive-nav" role="group" aria-label="切换档案">
+        <label for="file-1"><small>01 / X-001</small>广告创意</label>
+        <label for="file-2"><small>02 / X-002</small>交互设计</label>
+        <label for="file-3"><small>03 / X-003</small>创意媒体</label>
+      </div>
+      <footer class="archive-end"><span>DESIGNED BY SALLY</span><a href="./?view=3d">体验实时三维档案 ↗</a></footer>
+    </section>
+    <div class="reading">
+      <div class="reading-inner">
+        <h2 id="library">作品档案</h2>
+        <article class="project" id="poster">
+          <small>X-001 / 广告海报设计 · 创意策划与视觉设计</small>
+          <h3>《一江润荆楚，网络守清流》</h3>
+          <p>以“清流”双关连接荆楚水文化与网络文明倡议，独立完成立意、主副文案、构图与成品审核，交付 A3 竖版海报。</p>
+          <img loading="lazy" src="./siyu/asset-poster.jpg" alt="一江润荆楚，网络守清流公益海报">
+          <div class="actions"><a href="./siyu/asset-poster.jpg">打开海报原图</a><a href="./documents/clear-current-portfolio.pdf">查看设计案例 PDF</a></div>
+        </article>
+        <article class="project" id="archive">
+          <small>X-002 / 个人数字档案馆 · 策划、视觉与交互设计</small>
+          <h3>Siyu’s Archive</h3>
+          <p>用信封、卡片和纸页组织四个章节。借助 Codex 实现交互并上线 7 个主页面和 2 个项目详情页。</p>
+          <img loading="lazy" src="./siyu/archive-menu.png" alt="Siyu’s Archive 的拼贴目录与纸页设计">
+          <div class="actions"><a href="./siyu/archive-menu.png">打开界面图</a><a href="https://sallysiiiyu-coder.github.io/siyus-archive/">体验交互网站</a></div>
+        </article>
+        <article class="project" id="film">
+          <small>X-003 / 心理微电影 · 导演、编剧</small>
+          <h3>《灰度之外的琴声》</h3>
+          <p>用摄影和钢琴两条人物线讲述同伴支持与自我接纳。团队完成约 5 分钟的原创短片，获艺术学院三等奖。</p>
+          <img loading="lazy" src="./siyu/asset-film-cover.jpg" alt="灰度之外的琴声电影封面">
+          <div class="actions"><a href="./documents/film-script-storyboard.html">查看剧本与分镜</a><a href="./documents/beyond-grayscale-web.mp4">播放完整短片</a></div>
+        </article>
+        <section class="profile" id="cv">
+          <h2>陶思羽 · 履历</h2>
+          <p>三峡大学音乐学本科，辅修 AI 短视频与创意策划微专业。</p>
+          <p>专业排名 3/84（前 4%），连续两学年获一等奖学金及“三好学生”称号。</p>
+          <div class="actions"><a href="./?view=3d">查看完整版作品集与履历 ↗</a></div>
+        </section>
+      </div>
     </div>
-  </header>
-  <main class="container">
-    <article id="poster">
-      <div class="image"><img src="./siyu/asset-poster.jpg" alt="一江润荆楚，网络守清流公益海报"></div>
-      <div class="content">
-        <p class="type">广告海报设计 · 创意策划与视觉设计</p>
-        <h2>《一江润荆楚，网络守清流》</h2>
-        <p class="summary">以“清流”双关连接荆楚水文化与网络文明倡议，独立完成立意、主副文案、构图与成品审核，交付 A3 竖版海报。</p>
-        <div class="actions"><a href="./siyu/asset-poster.jpg">查看完整海报</a><a href="./documents/clear-current-portfolio.pdf">查看设计案例 PDF</a></div>
-      </div>
-    </article>
-    <article id="archive">
-      <div class="image"><img src="./siyu/archive-menu.png" alt="Siyu’s Archive 的拼贴目录与纸页设计" decoding="async"></div>
-      <div class="content">
-        <p class="type">个人数字档案馆 · 策划、视觉与交互设计</p>
-        <h2>Siyu’s Archive</h2>
-        <p class="summary">将个人介绍、作品、未来书信和创作过程组织成可翻阅的档案，以信封、卡片和纸页衔接浏览路径。借助 Codex 实现交互并上线 7 个主页面和 2 个项目详情页。</p>
-        <div class="actions"><a href="./siyu/archive-menu.png">查看界面图</a><a href="https://sallysiiiyu-coder.github.io/siyus-archive/">体验交互网站</a></div>
-      </div>
-    </article>
-    <article id="film">
-      <div class="image"><img src="./siyu/asset-film-cover.jpg" alt="灰度之外的琴声电影封面" decoding="async"></div>
-      <div class="content">
-        <p class="type">心理微电影 · 导演、编剧</p>
-        <h2>《灰度之外的琴声》</h2>
-        <p class="summary">用摄影和钢琴两条人物线讲述同伴支持与自我接纳。团队完成约 5 分钟的原创短片，获艺术学院三等奖。</p>
-        <div class="actions"><a href="./documents/film-script-storyboard.html">查看剧本与分镜</a><a href="./documents/beyond-grayscale-web.mp4">播放完整短片</a></div>
-      </div>
-    </article>
   </main>
-  <footer class="container"><a href="./?view=3d">体验三维档案版</a></footer>
 </body>
 </html>

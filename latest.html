@@ -18,7 +18,7 @@
     <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg" />
     <script>
       (function () {
-        var lite = "./portfolio-lite.html";
+        var lite = "./portfolio-lite.html?v=archive-20261212";
         var force3d = /(?:^|[?&])view=3d(?:&|$)/.test(location.search);
         if (!force3d && /MicroMessenger/i.test(navigator.userAgent)) {
           location.replace(lite);
@@ -75,8 +75,8 @@
   </head>
   <body>
     <main id="viewport"><div id="stage"></div></main>
-    <a class="portfolio-quick-view" id="portfolio-quick-view" href="./portfolio-lite.html" hidden>直接查看作品</a>
-    <noscript><a class="portfolio-quick-view" href="./portfolio-lite.html">直接查看作品</a></noscript>
+    <a class="portfolio-quick-view" id="portfolio-quick-view" href="./portfolio-lite.html?v=archive-20261212" hidden>直接查看作品</a>
+    <noscript><a class="portfolio-quick-view" href="./portfolio-lite.html?v=archive-20261212">直接查看作品</a></noscript>
 
   </body>
 </html>
