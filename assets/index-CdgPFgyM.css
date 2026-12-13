@@ -127,3 +127,13 @@
 #stage[data-archive-render="preview"][data-layout="portrait"][data-mode="detail"] .archive-detail-preview {
   left: 11%; top: 13%; width: 78%; height: calc(max(43%, 340px) - 125px);
 }
+
+/* Numbered controls make the project order visible independently of categories. */
+#file-ticks button { min-width: 36px; height: 44px; border: 1px solid transparent; font-size: 14px; font-variant-numeric: tabular-nums; }
+#file-ticks button::before { content: none; }
+#file-ticks button:is(:hover,.selected) { border-color: currentColor; border-radius: 6px; }
+#file-ticks button.selected { font-weight: 700; }
+#file-ticks button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.profile-project-index { margin-inline: auto; width: min(calc(100% - clamp(32px, 8vw, 60px)), 760px); }
+.profile-project-index .profile-project { min-height: 58px; }
+.profile-project-index .profile-project:last-child { border-bottom: 1px solid #c9cbc3; }
