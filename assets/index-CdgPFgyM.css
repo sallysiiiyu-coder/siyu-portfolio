@@ -112,3 +112,18 @@
 .profile-preview.is-media-proof .evidence-list button { display: block; width: 100%; }
 .profile-preview.is-media-proof .evidence-list button img { width: 100%; height: auto; max-height: 94px; object-fit: contain; }
 .profile-preview.is-media-proof > .profile-photo-open img { max-height: 105px; }
+
+/* Keep the archive usable while the live model loads or WebGL is unavailable. */
+#stage[data-archive-render="preview"] #three-scene > canvas { visibility: hidden; }
+#stage[data-archive-render="preview"][data-mode="archive"] #three-scene {
+  background: url("../siyu/mobile-archive-scene.webp") center center / cover no-repeat;
+}
+#stage[data-archive-render="preview"] .object-caption :is(small, .viewer-open) { display: none; }
+.archive-detail-preview { display: none; }
+#stage[data-archive-render="preview"][data-mode="detail"] .archive-detail-preview {
+  display: block; position: absolute; left: 11%; top: 25%; width: 42%; height: 53%;
+  object-fit: contain; object-position: center;
+}
+#stage[data-archive-render="preview"][data-layout="portrait"][data-mode="detail"] .archive-detail-preview {
+  left: 11%; top: 13%; width: 78%; height: calc(max(43%, 340px) - 125px);
+}
