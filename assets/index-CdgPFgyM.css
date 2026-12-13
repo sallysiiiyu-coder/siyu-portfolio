@@ -137,3 +137,20 @@
 .profile-project-index { margin-inline: auto; width: min(calc(100% - clamp(32px, 8vw, 60px)), 760px); }
 .profile-project-index .profile-project { min-height: 58px; }
 .profile-project-index .profile-project:last-child { border-bottom: 1px solid #c9cbc3; }
+
+/* Keep film frames edge to edge while preserving the complete certificate and character sheet. */
+[data-plate-fit="cover"] { object-fit: cover !important; padding: 0 !important; }
+:is(.crisp-artwork-insert, .floating-plate-strip img)[data-plate-fit="dark-matte"] { background: #171e23; }
+.plate-reader[data-plate-fit="cover"] { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; margin: 0; }
+.plate-reader[data-plate-fit="cover"] .plate-scroll { background: #10171d; }
+.plate-reader[data-plate-fit="cover"] .plate-scroll:not(.is-zoomed) .plate-image { display: block; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+
+@media (max-aspect-ratio: 4/3) {
+  .plate-reader[data-plate-fit="cover"] .plate-scroll:not(.is-zoomed) { position: relative; isolation: isolate; }
+  .plate-reader[data-plate-fit="cover"] .plate-scroll:not(.is-zoomed)::before {
+    content: ""; position: absolute; inset: -12px; z-index: -1;
+    background: var(--plate-backdrop) center / cover no-repeat;
+    filter: blur(12px) brightness(.46);
+  }
+  .plate-reader[data-plate-fit="cover"] .plate-scroll:not(.is-zoomed) .plate-image { object-fit: contain; }
+}
