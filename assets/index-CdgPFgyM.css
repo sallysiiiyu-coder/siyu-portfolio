@@ -154,3 +154,11 @@
   }
   .plate-reader[data-plate-fit="cover"] .plate-scroll:not(.is-zoomed) .plate-image { object-fit: contain; }
 }
+
+/* A warm accent distinguishes the short drama from the cool-toned film archive. */
+.floating-plates[data-record="X-003"] {
+  --glass-edge: rgba(221, 167, 107, .42);
+  --glass-active: rgba(170, 108, 52, .21);
+}
+.floating-plates[data-record="X-003"] header { border-color: var(--glass-edge); }
+.project-process-plates { margin-top: 28px; }
