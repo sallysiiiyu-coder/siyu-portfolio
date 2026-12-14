@@ -166,7 +166,7 @@
     ],
     "projectType": "原创 AI 短剧 · 创意策划、分镜与成片制作",
     "pageLabels": [
-      "原始分镜 · 月台接站（无字幕）",
+      "原始分镜 · 月台接站",
       "人物四视图 · Sally 学院制服",
       "场景美术 · 餐厅光影与构图"
     ],
@@ -190,9 +190,34 @@
         "page": 3
       },
       {
+        "image": "siyu/principal-script-finale.jpg",
+        "title": "结尾剧本与喜剧收束",
+        "page": 4
+      },
+      {
+        "image": "siyu/principal-character-design.jpg",
+        "title": "校长与格伦的角色设定",
+        "page": 6
+      },
+      {
+        "image": "siyu/principal-hall-lookdev.jpg",
+        "title": "餐厅场景提示词与空间构图",
+        "page": 10
+      },
+      {
+        "image": "siyu/principal-shot-continuity-table.jpg",
+        "title": "动作节奏与分镜衔接表",
+        "page": 11
+      },
+      {
         "image": "siyu/principal-storyboard-continuity.jpg",
         "title": "动作分镜与解咒衔接",
         "page": 18
+      },
+      {
+        "image": "siyu/principal-edit-timing.jpg",
+        "title": "成片剪辑表与镜头取舍",
+        "page": 23
       }
     ]
   },
