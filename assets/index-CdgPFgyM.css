@@ -164,3 +164,5 @@
 .plate-load-status[hidden] { display: none; }
 
 .profile-cv-points{list-style:disc outside;padding-inline-start:1.25em}.profile-detail-copy ul.profile-cv-points{padding-inline-start:1.25em}.profile-point-lead{position:relative;padding-inline-start:1.25em}.profile-point-lead::before{content:"•";position:absolute;inset-inline-start:.15em;font-weight:700}.profile-point-lead strong,.profile-cv-points strong{font-weight:700}
+
+.profile-dialog p.profile-direction{color:#151613;font-weight:400}
