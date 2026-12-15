@@ -16,57 +16,11 @@
     />
     <title>陶思羽 · Siyu’s Portfolio | 个人作品档案</title>
     <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg" />
-    <script>
-      (function () {
-        var lite = "./portfolio-lite.html?v=wechat-gallery-20261215";
-        var force3d = /(?:^|[?&])view=3d(?:&|$)/.test(location.search);
-        if (!force3d && /MicroMessenger/i.test(navigator.userAgent)) {
-          location.replace(lite + location.hash);
-          return;
-        }
-
-        function offerFallback() {
-          var fallback = document.getElementById("portfolio-quick-view");
-          if (fallback) fallback.hidden = false;
-        }
-
-        window.addEventListener("error", function (event) {
-          if (event.target && event.target.id === "portfolio-interactive") offerFallback();
-        }, true);
-
-        document.addEventListener("readystatechange", function () {
-          if (document.readyState !== "interactive") return;
-          if (force3d || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) offerFallback();
-          var viewport = document.getElementById("viewport");
-          var observer = new MutationObserver(function () {
-            var stage = document.getElementById("stage");
-            var loading = document.getElementById("loading");
-            if (loading && loading.querySelector(".error-state")) {
-              offerFallback();
-              observer.disconnect();
-            } else if (stage && stage.dataset.mode && !stage.inert && !loading) {
-              observer.disconnect();
-            }
-          });
-          observer.observe(viewport, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-mode", "inert"] });
-        });
-      })();
-    </script>
-    <style>
-      .portfolio-quick-view {
-        position: fixed; z-index: 2147483000; right: 16px; bottom: max(16px, env(safe-area-inset-bottom));
-        background: #fff; color: #233b35; border: 1px solid #617068; border-radius: 7px;
-        padding: 11px 15px; font: 14px/1.35 system-ui, sans-serif; text-decoration: none;
-      }
-      .portfolio-quick-view[hidden] { display: none; }
-    </style>
-    <script id="portfolio-interactive" type="module" crossorigin src="./assets/index-BmkDetok.js?v=profile-cv-20261216"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CdgPFgyM.css?v=profile-cv-20261216">
+    <script id="portfolio-interactive" type="module" crossorigin src="./assets/index-BmkDetok.js?v=mobile-3d-20261216"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CdgPFgyM.css?v=mobile-3d-20261216">
   </head>
   <body>
     <main id="viewport"><div id="stage"></div></main>
-    <a class="portfolio-quick-view" id="portfolio-quick-view" href="./portfolio-lite.html?v=wechat-gallery-20261215" hidden>直接看作品图版</a>
-    <noscript><a class="portfolio-quick-view" href="./portfolio-lite.html?v=wechat-gallery-20261215">直接看作品图版</a></noscript>
 
   </body>
 </html>

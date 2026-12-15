@@ -158,4 +158,9 @@
 .project-process-plates { margin-top: 28px; }
 .profile-project-meta { text-align: right; flex: none; line-height: 1.5; }
 
+/* Keep loading and retry feedback inside the original full-screen reader. */
+.plate-scroll { position: relative; }
+.plate-load-status { position: absolute; inset: 0; display: grid; place-items: center; color: #edf0eb; }
+.plate-load-status[hidden] { display: none; }
+
 .profile-cv-points{list-style:disc outside;padding-inline-start:1.25em}.profile-detail-copy ul.profile-cv-points{padding-inline-start:1.25em}.profile-point-lead{position:relative;padding-inline-start:1.25em}.profile-point-lead::before{content:"•";position:absolute;inset-inline-start:.15em;font-weight:700}.profile-point-lead strong,.profile-cv-points strong{font-weight:700}
