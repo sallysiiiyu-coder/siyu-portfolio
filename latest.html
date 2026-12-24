@@ -16,7 +16,21 @@
     />
     <title>陶思羽 · Siyu’s Portfolio | 个人作品档案</title>
     <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg" />
-    <script id="portfolio-interactive" type="module" crossorigin src="./assets/index-BmkDetok.js?v=principal-character-20261216"></script>
+    <script>
+      // Lossless starter model; fetch in parallel with the original interface.
+      if ("DecompressionStream" in window) {
+        window.__siyuArchiveModelBytes = fetch("./assets/archive-cassette.dda42b9b3b471d11.glb.gz", {priority: "high"})
+          .then(async response => {
+            if (!response.ok || !response.body) return null;
+            const data = await response.arrayBuffer();
+            const magic = new DataView(data).getUint32(0, true);
+            if (magic === 0x46546c67) return data;
+            return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+          })
+          .catch(() => null);
+      }
+    </script>
+    <script id="portfolio-interactive" type="module" crossorigin src="./assets/index-BmkDetok.js?v=archive-load-20261224"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CdgPFgyM.css?v=principal-plates-20261216">
   </head>
   <body>
