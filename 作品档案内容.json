@@ -270,5 +270,70 @@
     "darkMattePlates": [
       1
     ]
+  },
+  {
+    "id": "X-005",
+    "title": "中国古代治水群像",
+    "en": "PORTRAITS OF CHINESE WATER GOVERNANCE",
+    "department": "创意媒体",
+    "category": "创意媒体",
+    "date": "2026.12",
+    "lead": "陶思羽 / Sally Siyu Tao（团队创作成员）",
+    "clearance": "PROJECT ARCHIVE",
+    "abstract": "我参与创作《中国古代治水群像》AI科普微短剧系列。团队首批5部作品在微信视频号发布，据《湖北日报》报道，截至12月11日系列浏览量突破10万。郑守仁主题项目中，我交叉核验史实、时间线、专业术语与人物年代，参与剧本头脑风暴和分镜设计，熟悉AI科普短剧从前期策划到成片交付的完整流程。",
+    "findings": [
+      "我参与团队AI科普微短剧创作；首批5部系列作品在视频号累计浏览量突破10万，获《湖北日报》报道与肯定。",
+      "郑守仁主题项目：交叉核验史实、时间线、专业术语及人物年代，整理人物、工程现场与年代物件参考资料。",
+      "参与剧本头脑风暴和分镜设计，熟悉AI短剧从前期策划、视觉素材与镜头生成到剪辑配乐、成片交付的完整流程。"
+    ],
+    "pages": [
+      "siyu/water-series-cover.jpg",
+      "siyu/water-team-portfolio.jpg",
+      "siyu/water-personal-portfolio.jpg"
+    ],
+    "cover": "siyu/water-series-cover.jpg",
+    "pageNumbers": [
+      1,
+      2,
+      3
+    ],
+    "pageLabels": [
+      "系列画面 · 苏轼",
+      "我参与创作的团队系列 · 10万+与报道",
+      "个人贡献 · 郑守仁主题制作流程"
+    ],
+    "study": {
+      "context": "以历史治水人物为入口，将晦涩的工程知识转化为具有可看性、可理解性的影像叙事。团队首批五部作品获得《湖北日报》报道；在此基础上，个人完成郑守仁主题短剧。",
+      "research": "交叉核验史实、关键事件时间线、工程专业术语与人物所处年代，并核对整理27张人物、工程现场及年代物件参考照片。",
+      "design": "参与剧本头脑风暴和分镜设计，结合人物设定、叙事需要与真实历史参考，明确场景、视觉风格及镜头表达。",
+      "flow": "熟悉AI短剧全流程：史实核验 → 剧本头脑风暴 → 分镜设计 → AI人物与场景素材生成 → 动态镜头制作 → 剪辑、配乐与成片交付。",
+      "scope": "我参与创作的团队系列：首批5部在微信视频号发布，浏览量10万+，获《湖北日报》报道与肯定。郑守仁主题个人贡献：史实与时间线交叉核验、专业术语及人物年代核对、剧本头脑风暴、分镜设计，熟悉AI短剧制作全流程。"
+    },
+    "focus": "历史叙事 / AI 视觉开发 / 人物与场景一致性 / 视听节奏",
+    "methods": "史实与时间线交叉核验 / 专业术语与人物年代核对 / 剧本头脑风暴 / 分镜设计 / AI短剧全流程",
+    "deliverables": [
+      "团队 AI 科普微短剧系列（本人参与）",
+      "郑守仁主题 AI 微短剧（个人贡献）",
+      "参考资料、分镜与成片"
+    ],
+    "projectType": "AI 科普微短剧 · 团队成员与个人成片创作",
+    "overviewContext": "我作为团队创作成员参与中国古代治水群像AI科普系列，在郑守仁主题项目中交叉核验史实与时间线、专业术语和人物年代，参与剧本头脑风暴及分镜设计，熟悉AI短剧制作全流程。",
+    "fullBleedPlates": [
+      0
+    ],
+    "videoLinks": [
+      {
+        "title": "郑守仁主题 · 我的个人创作成片",
+        "url": "https://my.feishu.cn/file/YJYebHPNeoL3hwxudfZcrQr7nBf?from=from_copylink"
+      },
+      {
+        "title": "我参与创作的团队系列 · 成片一",
+        "url": "https://my.feishu.cn/file/WrmTbmhtTo8YXoxoWmDcbx2Lngb?from=from_copylink"
+      },
+      {
+        "title": "我参与创作的团队系列 · 成片二",
+        "url": "https://my.feishu.cn/file/DgTgbEHEuoXImyxAEgMcAClNnoh?from=from_copylink"
+      }
+    ]
   }
 ]

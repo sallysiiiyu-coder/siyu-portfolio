@@ -28,8 +28,8 @@
     .scene img { display:block; width:100%; height:100%; object-fit:cover; object-position:center center; }
     .scene::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#141a1d 0%,transparent 18%,transparent 68%,#141a1d 100%); pointer-events:none; }
     .state, .current-file { display:none; }
-    #file-1:checked ~ .status .first, #file-2:checked ~ .status .second, #file-3:checked ~ .status .third, #file-4:checked ~ .status .fourth { display:inline; }
-    #file-1:checked ~ .first, #file-2:checked ~ .second, #file-3:checked ~ .third, #file-4:checked ~ .fourth { display:block; }
+    #file-1:checked ~ .status .first, #file-2:checked ~ .status .second, #file-3:checked ~ .status .third, #file-4:checked ~ .status .fourth, #file-5:checked ~ .status .fifth { display:inline; }
+    #file-1:checked ~ .first, #file-2:checked ~ .second, #file-3:checked ~ .third, #file-4:checked ~ .fourth, #file-5:checked ~ .fifth { display:block; }
     .file-meta { font-size:.69rem; }
     .file-title { margin:10px 0 7px; font-size:clamp(1.34rem,4vw,1.8rem); font-weight:850; line-height:1.2; }
     .file-name { border-top:1px solid #505957; padding-top:9px; }
@@ -38,8 +38,8 @@
     .archive-nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-top:19px; }
     .archive-nav label { min-height:52px; cursor:pointer; border:1px solid #505957; padding:7px 7px 6px; border-radius:8px; font-size:clamp(.72rem,3vw,.85rem); text-align:center; }
     .archive-nav small { display:block; color:#bdc7c0; font:700 10px/1.25 ui-monospace,monospace; }
-    #file-1:checked ~ .archive-nav [for=file-1], #file-2:checked ~ .archive-nav [for=file-2], #file-3:checked ~ .archive-nav [for=file-3], #file-4:checked ~ .archive-nav [for=file-4] { color:#eef2e4; border-color:#bdc7ad; background:#39433a; }
-    #file-1:focus-visible ~ .archive-nav [for=file-1], #file-2:focus-visible ~ .archive-nav [for=file-2], #file-3:focus-visible ~ .archive-nav [for=file-3], #file-4:focus-visible ~ .archive-nav [for=file-4] { outline:2px solid #d3dcba; outline-offset:3px; }
+    #file-1:checked ~ .archive-nav [for=file-1], #file-2:checked ~ .archive-nav [for=file-2], #file-3:checked ~ .archive-nav [for=file-3], #file-4:checked ~ .archive-nav [for=file-4], #file-5:checked ~ .archive-nav [for=file-5] { color:#eef2e4; border-color:#bdc7ad; background:#39433a; }
+    #file-1:focus-visible ~ .archive-nav [for=file-1], #file-2:focus-visible ~ .archive-nav [for=file-2], #file-3:focus-visible ~ .archive-nav [for=file-3], #file-4:focus-visible ~ .archive-nav [for=file-4], #file-5:focus-visible ~ .archive-nav [for=file-5] { outline:2px solid #d3dcba; outline-offset:3px; }
     .archive-end { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px; color:#c1cbc2; font-size:.73rem; letter-spacing:.03em; }
     .reading { color-scheme:light; background:#f6f5f0; color:#202522; border-top:1px solid #596362; }
     .reading-inner { width:min(100% - 32px, 850px); margin:auto; padding:28px 0 35px; }
@@ -74,17 +74,20 @@
       <input class="choice" id="file-2" type="radio" name="file" aria-label="X-002 交互设计">
       <input class="choice" id="file-3" type="radio" name="file" aria-label="X-003 创意媒体">
       <input class="choice" id="file-4" type="radio" name="file" aria-label="X-004 影视创作">
-      <p class="status"><small>NOW VIEWING</small><span class="state first">X-001 / 广告创意</span><span class="state second">X-002 / 交互设计</span><span class="state third">X-003 / 创意媒体</span><span class="state fourth">X-004 / 影视创作</span></p>
+      <input class="choice" id="file-5" type="radio" name="file" aria-label="X-005 AI科普短剧">
+      <p class="status"><small>NOW VIEWING</small><span class="state first">X-001 / 广告创意</span><span class="state second">X-002 / 交互设计</span><span class="state third">X-003 / 创意媒体</span><span class="state fourth">X-004 / 影视创作</span><span class="state fifth">X-005 / AI科普短剧</span></p>
       <div class="scene" aria-hidden="true"><img src="./siyu/mobile-archive-scene.webp" alt="" fetchpriority="high" width="758" height="335"></div>
       <div class="current-file first"><p class="file-meta">INTERNAL DATABASE / 广告创意</p><h2 class="file-title">FILE NUMBER: X-001</h2><p class="file-name">一江润荆楚，网络守清流</p><a class="access" href="#poster">ACCESS FILE · 打开档案 <b aria-hidden="true">→</b></a></div>
       <div class="current-file second"><p class="file-meta">INTERNAL DATABASE / 交互设计</p><h2 class="file-title">FILE NUMBER: X-002</h2><p class="file-name">Siyu’s Archive · 个人档案馆</p><a class="access" href="#archive">ACCESS FILE · 打开档案 <b aria-hidden="true">→</b></a></div>
       <div class="current-file third"><p class="file-meta">INTERNAL DATABASE / 创意媒体</p><h2 class="file-title">FILE NUMBER: X-003</h2><p class="file-name">校长又闯祸了</p><a class="access" href="#principal">ACCESS FILE · 打开档案 <b aria-hidden="true">→</b></a></div>
       <div class="current-file fourth"><p class="file-meta">INTERNAL DATABASE / 影视创作</p><h2 class="file-title">FILE NUMBER: X-004</h2><p class="file-name">灰度之外的琴声</p><a class="access" href="#film">ACCESS FILE · 打开档案 <b aria-hidden="true">→</b></a></div>
+      <div class="current-file fifth"><p class="file-meta">INTERNAL DATABASE / 创意媒体</p><h2 class="file-title">FILE NUMBER: X-005</h2><p class="file-name">中国古代治水群像</p><a class="access" href="#water-series">ACCESS FILE · 打开档案 <b aria-hidden="true">→</b></a></div>
       <div class="archive-nav" role="group" aria-label="切换档案">
         <label for="file-1"><small>01 / X-001</small>广告创意</label>
         <label for="file-2"><small>02 / X-002</small>交互设计</label>
         <label for="file-3"><small>03 / X-003</small>AI 短剧</label>
         <label for="file-4"><small>04 / X-004</small>影视创作</label>
+        <label for="file-5"><small>05 / X-005</small>AI科普短剧</label>
       </div>
       <footer class="archive-end"><span>DESIGNED BY SALLY</span><a href="./?view=3d">体验实时三维档案 ↗</a></footer>
     </section>
@@ -160,6 +163,8 @@
             </div>
           </details>
         </article>
+        <article class="project" id="water-series"><small>X-005 / AI 科普微短剧 · 团队成员与个人成片创作</small><h3>《中国古代治水群像》</h3><p>我参与创作《中国古代治水群像》AI科普微短剧系列。团队首批5部作品在微信视频号发布，据《湖北日报》报道，截至12月11日系列浏览量突破10万。郑守仁主题项目中，我交叉核验史实、时间线、专业术语与人物年代，参与剧本头脑风暴和分镜设计，熟悉AI科普短剧从前期策划到成片交付的完整流程。</p><p><strong>个人贡献</strong>　交叉核验史实、关键事件时间线、工程专业术语与人物所处年代，并核对整理27张人物、工程现场及年代物件参考照片。 熟悉AI短剧全流程：史实核验 → 剧本头脑风暴 → 分镜设计 → AI人物与场景素材生成 → 动态镜头制作 → 剪辑、配乐与成片交付。</p><img loading="lazy" decoding="async" src="./siyu/water-team-portfolio.jpg" alt="我参与创作的团队系列 · 10万+浏览量及报道"><img loading="lazy" decoding="async" src="./siyu/water-personal-portfolio.jpg" alt="郑守仁主题 AI 科普微短剧个人贡献"><div class="actions"><a href="https://my.feishu.cn/file/YJYebHPNeoL3hwxudfZcrQr7nBf?from=from_copylink" target="_blank" rel="noopener noreferrer">郑守仁主题 · 我的个人创作成片 ↗</a><a href="https://my.feishu.cn/file/WrmTbmhtTo8YXoxoWmDcbx2Lngb?from=from_copylink" target="_blank" rel="noopener noreferrer">我参与创作的团队系列 · 成片一 ↗</a><a href="https://my.feishu.cn/file/DgTgbEHEuoXImyxAEgMcAClNnoh?from=from_copylink" target="_blank" rel="noopener noreferrer">我参与创作的团队系列 · 成片二 ↗</a></div></article>
+
         <section class="profile" id="cv">
           <h2>陶思羽 · 履历</h2>
           <p>三峡大学音乐学本科，辅修 AI 短视频与创意策划微专业。</p>
